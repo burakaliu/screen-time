@@ -1,0 +1,241 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background: linear-gradient(180deg, #3B82F6 0%, #60A5FA 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Cloud animation container */
+#clouds-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Cloud styling */
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+    opacity: 0.8;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Create cloud shape using pseudo-elements */
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+}
+
+.cloud {
+    width: 120px;
+    height: 40px;
+}
+
+.cloud::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 15px;
+}
+
+.cloud::after {
+    width: 60px;
+    height: 35px;
+    top: -15px;
+    right: 15px;
+}
+
+/* Cloud animations with different speeds and positions */
+@keyframes drift {
+    from {
+        transform: translateX(-200%);
+    }
+    to {
+        transform: translateX(calc(100vw + 200px));
+    }
+}
+
+.cloud-1 {
+    top: 10%;
+    animation: drift 60s linear infinite;
+}
+
+.cloud-2 {
+    top: 30%;
+    transform: scale(1.3);
+    animation: drift 45s linear infinite 5s;
+}
+
+.cloud-3 {
+    top: 60%;
+    transform: scale(0.9);
+    animation: drift 70s linear infinite 10s;
+}
+
+/* Main content box */
+.content-box {
+    background: white;
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    position: relative;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Favicon */
+#favicon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+/* Heading */
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+#domain-name {
+    color: #3B82F6;
+    word-break: break-word;
+}
+
+/* Description text */
+p {
+    font-size: 16px;
+    color: #6B7280;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+/* Button container */
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Button base styles */
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Primary button */
+.btn-primary {
+    background: #3B82F6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2563EB;
+}
+
+/* Secondary button */
+.btn-secondary {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #E5E7EB;
+}
+
+/* Snooze button */
+.btn-snooze {
+    background: #F59E0B;
+    color: white;
+}
+
+.btn-snooze:hover {
+    background: #D97706;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .content-box {
+        padding: 32px 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    #favicon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+}

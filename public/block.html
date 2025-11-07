@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time's Up!</title>
+    <link rel="stylesheet" href="block.css">
+</head>
+<body>
+    <!-- Animated cloud background -->
+    <div id="clouds-wrapper">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <!-- Main content box -->
+    <div class="content-box">
+        <img id="favicon" src="icons/icon-128.png" alt="Site Icon" width="48" height="48">
+        <h1>Time's up for <span id="domain-name">this site</span>!</h1>
+        <p>You've reached your daily limit for this site.<br>Time to get back to being productive!</p>
+        <div class="buttons">
+            <button id="snooze-btn" class="btn-snooze">Give me 5 more minutes</button>
+            <button id="go-back-btn" class="btn-secondary">Go Back</button>
+            <button id="settings-btn" class="btn-primary">Adjust Limits</button>
+        </div>
+    </div>
+
+    <script src="block.js"></script>
+</body>
+</html>
